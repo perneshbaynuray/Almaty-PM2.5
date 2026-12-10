@@ -72,15 +72,12 @@ if `.vscode/settings.json` points to a path that does not exist on your computer
 ```bash
 python -m streamlit run app/app.py     # opens http://localhost:8501
 ```
-Mobile-style design (cream background, rounded cards, bottom navigation, a cloud mascot whose mood and colour follow
-the AQI category); best viewed in a phone-width window.
-* **Tomorrow** — fetches tomorrow's weather and CAMS forecast from Open-Meteo (no key) and predicts tomorrow's daily
-  PM2.5 with the gradient-boosting model: AQI category, 80 % range and chance of an alert day (both from the model's
-  real walk-forward errors), plus advice in Kazakh / Russian / English.
-* **3 days** — recursive outlook for days 2–3 (less certain, wider ranges).
-* **Map** — the four capitals from the project's cleaned data (heating-season mean, all-days mean, % alert days).
-* **History** — the honest walk-forward forecasts for any day Oct 2024 – Nov 2025 vs observed and CAMS.
-* **Settings** — language, alert threshold (recomputes recall/precision), recent PM2.5 and weather inputs.
+Clean, responsive interface with Russian as the default language and Kazakh / English options.
+* **Tomorrow** — a clear PM2.5 forecast, risk category, expected range, alert probability, weather and practical advice.
+* **3 days** — a compact outlook; the interface makes the higher uncertainty for later days clear.
+* **Cities** — a simple comparison of Almaty, Bishkek, Tashkent and Dushanbe.
+* **History** — compares walk-forward model forecasts with observed PM2.5 and CAMS, with warning-performance metrics.
+* **Settings** — language and alert threshold first; manual PM2.5 / weather inputs and model details are kept in collapsed sections.
 
 The app model (`app/model.joblib`) is refitted on all days by `src/train_app_model.py` (run automatically by
 `run_all.py`); features are built by `src/forecast_features.py`, identical to notebook 03.
