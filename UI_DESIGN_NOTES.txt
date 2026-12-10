@@ -1,0 +1,21 @@
+ALMATY AIR — UI DESIGN UPDATE
+
+What changed:
+- New modern air-quality dashboard visual style with a soft mint background and deep teal hero panel.
+- Branded header with a location indicator and compact subtitle.
+- PM2.5 hero panel now includes a visual concentration scale and the user's alert-threshold marker.
+- Metric cards, advice panel, forecast cards, controls, tables, and expanders have consistent spacing, borders, and shadows.
+- Three-day forecast cards now include color-coded status labels and visual concentration bars.
+- Responsive sizing has been tuned for smaller screens.
+- Forecasting, data sources, model loading, history validation, and settings logic were not intentionally changed.
+
+Files in this update:
+- app/app.py
+- .streamlit/config.toml
+
+Install:
+1. Extract this ZIP into the root of your Almaty-PM2.5-deploy folder and replace existing files.
+2. Run: git status --short
+3. Run: git add app/app.py .streamlit/config.toml UI_DESIGN_NOTES.txt
+4. Run: git commit -m "Polish Almaty Air Alert visual design"
+5. Run: git push origin streamlit-deploy

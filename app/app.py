@@ -37,54 +37,96 @@ st.set_page_config(page_title="Almaty Air Alert", page_icon="☁️", layout="ce
 # ------------------------------------------------------------------ look & feel
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root {
+  --ink:#172f35; --muted:#71848a; --teal:#147f76; --line:#e4ece9;
+  --paper:#f4f7f4; --white:#ffffff; --shadow:0 12px 34px rgba(22,57,58,.07);
+}
 html, body, .stApp, p, label, input, textarea, h1, h2, h3,
-[data-testid="stMarkdownContainer"] {font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
-.stApp {background:#f4f7f8; color:#172b35;}
+[data-testid="stMarkdownContainer"] {font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+.stApp {background:radial-gradient(ellipse at 8% 0%,rgba(46,157,139,.10),transparent 28%),linear-gradient(180deg,#f7f9f6 0%,#f1f5f3 100%);color:var(--ink);}
 header[data-testid="stHeader"] {background:transparent;}
-.block-container {max-width:820px; padding:2rem 1.4rem 3rem;}
-[data-testid="stToolbar"], [data-testid="stDecoration"] {display:none;}
-.app-header {display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 20px;}
-.brand {font-size:13px; font-weight:800; letter-spacing:1.8px; color:#218b83;}
-.app-title {font-size:28px; line-height:1.15; font-weight:800; color:#18313a; margin-top:4px;}
-.city-pill {background:#e4f3f1; color:#247c75; border-radius:999px; padding:9px 14px; font-size:13px; font-weight:700; white-space:nowrap;}
-.section-title {font-size:23px; line-height:1.2; font-weight:800; color:#18313a; margin:8px 0 5px;}
-.section-note {font-size:13px; color:#71838a; margin-bottom:16px;}
-.hero-card {background:linear-gradient(135deg,#ffffff 0%,#edf8f6 100%); border:1px solid #e1eeec; border-radius:24px; padding:25px 28px; box-shadow:0 8px 24px rgba(26,66,72,.06); margin:14px 0 14px;}
-.eyebrow {font-size:11px; letter-spacing:1.1px; font-weight:800; color:#668087; text-transform:uppercase;}
-.hero-row {display:flex; justify-content:space-between; align-items:center; gap:20px; margin-top:10px;}
-.pm-number {font-size:76px; line-height:1; letter-spacing:-4px; font-weight:800; color:#17343b;}
-.pm-unit {font-size:16px; letter-spacing:0; font-weight:600; color:#71838a;}
-.level-pill {display:inline-block; margin-top:12px; padding:7px 13px; border-radius:999px; font-size:13px; font-weight:800;}
-.hero-side {max-width:220px; text-align:right; color:#60767d; font-size:13px; line-height:1.5;}
-.hero-foot {border-top:1px solid #deebe8; margin-top:18px; padding-top:13px; color:#60767d; font-size:13px;}
-.metric-card {background:#fff; border:1px solid #e7edef; border-radius:18px; padding:16px; min-height:104px; box-shadow:0 4px 14px rgba(26,66,72,.035);}
-.metric-label {font-size:12px; color:#73858b; font-weight:600; margin-bottom:8px;}
-.metric-value {font-size:25px; font-weight:800; color:#18313a; line-height:1.1;}
-.metric-help {font-size:11px; color:#91a0a5; margin-top:6px;}
-.advice-card {background:#fff; border:1px solid #e7edef; border-left:4px solid #36a69c; border-radius:16px; padding:15px 18px; margin:14px 0 10px; color:#38545b; font-size:14px; line-height:1.55;}
-.advice-title {font-size:12px; font-weight:800; color:#218b83; text-transform:uppercase; letter-spacing:.6px; margin-bottom:5px;}
-.forecast-card {background:#fff; border:1px solid #e7edef; border-radius:17px; padding:15px 17px; margin:9px 0;}
-.forecast-day {font-size:14px; font-weight:700; color:#24414a;}
-.forecast-date {font-size:12px; color:#829197; margin-top:3px;}
-.forecast-value {font-size:25px; font-weight:800; color:#18313a; text-align:right;}
-.forecast-unit {font-size:11px; font-weight:600; color:#829197;}
-.forecast-meta {font-size:12px; color:#71838a; margin-top:8px;}
-.source-note {font-size:11px; color:#8a999e; margin-top:14px;}
-[data-testid="stSegmentedControl"] {background:#e9eff0; border-radius:14px; padding:4px;}
-[data-testid="stSegmentedControl"] button {border-radius:10px !important; font-weight:600 !important;}
-[data-testid="stExpander"] details {border:1px solid #e4ebed; border-radius:14px; background:#fff;}
-[data-testid="stMetric"] {background:#fff; border:1px solid #e7edef; padding:14px; border-radius:16px;}
-[data-testid="stMetricLabel"] {color:#71838a;}
-[data-testid="stMetricValue"] {color:#18313a;}
-.stButton button {border-radius:12px; font-weight:700;}
-@media (max-width:600px) {
-  .block-container {padding:1.2rem .85rem 2rem;}
-  .app-title {font-size:23px;}
-  .hero-card {padding:20px 18px;}
-  .pm-number {font-size:60px;}
-  .hero-side {max-width:135px; font-size:12px;}
-  [data-testid="stSegmentedControl"] button {font-size:11px !important; padding-left:5px !important; padding-right:5px !important;}
+.block-container {max-width:900px;padding:2rem 1.35rem 3.5rem;}
+[data-testid="stToolbar"],[data-testid="stDecoration"] {display:none;}
+.app-header {display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px;padding:4px 1px 17px;border-bottom:1px solid rgba(205,221,216,.75);}
+.brand-lockup {display:flex;align-items:center;gap:13px;min-width:0;}
+.brand-mark {width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#0e655f,#2ba48e);color:#fff;font-size:22px;font-weight:800;box-shadow:0 7px 16px rgba(23,126,113,.22);}
+.brand {font-size:10px;font-weight:800;letter-spacing:2px;color:#23877c;text-transform:uppercase;}
+.app-title {font-family:Manrope,'DM Sans',sans-serif;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.8px;color:#17363b;margin-top:3px;}
+.app-subtitle {font-size:11px;color:#82938f;margin-top:4px;letter-spacing:.25px;}
+.city-pill {display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);border:1px solid #e0eae6;color:#34645e;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(31,77,69,.04);}
+.city-dot {width:7px;height:7px;background:#31a98e;border-radius:50%;box-shadow:0 0 0 4px #e2f4ed;}
+.section-title {font-family:Manrope,'DM Sans',sans-serif;font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.55px;color:#19383c;margin:10px 0 5px;}
+.section-note {font-size:13px;color:#7b8d8c;margin-bottom:17px;line-height:1.5;}
+.hero-card {position:relative;overflow:hidden;background:radial-gradient(circle at 88% 18%,rgba(104,208,174,.22),transparent 25%),linear-gradient(125deg,#123c3d 0%,#155b57 58%,#188476 100%);border:1px solid rgba(255,255,255,.16);border-radius:27px;padding:27px 29px 21px;box-shadow:0 18px 42px rgba(17,77,70,.18);margin:14px 0 15px;color:#fff;}
+.hero-card:before {content:"";position:absolute;width:240px;height:240px;right:-104px;top:-130px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);pointer-events:none;}
+.hero-card:after {content:"";position:absolute;width:120px;height:120px;right:18%;bottom:-92px;border:1px solid rgba(255,255,255,.10);border-radius:50%;pointer-events:none;}
+.hero-card > * {position:relative;z-index:1;}
+.eyebrow {font-size:10px;letter-spacing:1.5px;font-weight:800;color:#a9d6c9;text-transform:uppercase;}
+.hero-row {display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:13px;}
+.pm-number {font-family:Manrope,'DM Sans',sans-serif;font-size:76px;line-height:1;letter-spacing:-4px;font-weight:800;color:#fff;}
+.pm-unit {font-size:14px;letter-spacing:0;font-weight:600;color:#c4e2d9;}
+.level-pill {display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.15);}
+.hero-side {min-width:165px;max-width:210px;text-align:left;color:#d1e9e2;font-size:12px;line-height:1.55;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:17px;padding:14px 16px;backdrop-filter:blur(8px);}
+.hero-side b {display:block;font-family:Manrope,sans-serif;font-size:20px;color:#fff;margin-top:4px;letter-spacing:-.4px;}
+.hero-foot {border-top:1px solid rgba(226,247,239,.18);margin-top:19px;padding-top:14px;color:#c7e2d9;font-size:12px;}
+.metric-card {position:relative;overflow:hidden;background:rgba(255,255,255,.9);border:1px solid #e4ece8;border-radius:19px;padding:17px 17px 15px;min-height:112px;box-shadow:0 6px 18px rgba(26,66,62,.045);transition:transform .18s ease,box-shadow .18s ease;}
+.metric-card:before {content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2ba58f,#9bd9c2);}
+.metric-label {font-size:11px;color:#758984;font-weight:700;margin-bottom:9px;letter-spacing:.15px;}
+.metric-value {font-family:Manrope,sans-serif;font-size:26px;font-weight:800;color:#183b3d;line-height:1.1;letter-spacing:-.6px;}
+.metric-help {font-size:10px;color:#91a09b;margin-top:7px;line-height:1.35;}
+.advice-card {position:relative;background:linear-gradient(110deg,#fff 0%,#f5fbf7 100%);border:1px solid #e1ece6;border-left:4px solid #2fa58e;border-radius:17px;padding:16px 19px;margin:15px 0 10px;color:#3e5d59;font-size:13px;line-height:1.6;box-shadow:0 5px 16px rgba(26,66,62,.035);}
+.advice-title {font-size:10px;font-weight:800;color:#208678;text-transform:uppercase;letter-spacing:1.1px;margin-bottom:5px;}
+.forecast-card {position:relative;background:rgba(255,255,255,.94);border:1px solid #e3ebe7;border-radius:18px;padding:17px 19px;margin:10px 0;box-shadow:0 6px 18px rgba(26,66,62,.04);transition:transform .18s ease,box-shadow .18s ease;}
+.forecast-card:hover {transform:translateY(-2px);box-shadow:0 11px 24px rgba(26,66,62,.08);}
+.forecast-day {font-size:14px;font-weight:800;color:#24464a;}
+.forecast-date {font-size:11px;color:#899994;margin-top:3px;}
+.forecast-value {font-family:Manrope,sans-serif;font-size:26px;font-weight:800;color:#183b3d;text-align:right;letter-spacing:-.6px;}
+.forecast-unit {font-size:10px;font-weight:700;color:#879792;}
+.forecast-meta {font-size:11px;color:#71847e;margin-top:8px;}
+.forecast-progress {height:5px;background:#edf2ef;border-radius:99px;overflow:hidden;margin-top:12px;}
+.forecast-progress > div {height:100%;border-radius:99px;}
+.forecast-status {display:inline-flex;margin-top:8px;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;}
+.source-note {font-size:10px;color:#91a09b;margin-top:15px;line-height:1.5;padding:0 2px;}
+.scale-head {display:flex;justify-content:space-between;gap:10px;margin:18px 0 7px;font-size:10px;font-weight:700;color:#b8d9cf;letter-spacing:.3px;}
+.scale-track {position:relative;height:7px;background:rgba(255,255,255,.18);border-radius:99px;overflow:visible;}
+.scale-fill {height:7px;border-radius:99px;box-shadow:0 0 12px rgba(255,255,255,.2);}
+.scale-marker {position:absolute;top:-4px;width:2px;height:15px;background:#fff;border-radius:2px;box-shadow:0 0 0 3px rgba(255,255,255,.17);}
+.scale-foot {display:flex;justify-content:space-between;margin-top:7px;font-size:9px;color:#a8cec2;}
+[data-testid="stSegmentedControl"] {background:#e7efeb;border:1px solid #e0e9e4;border-radius:15px;padding:4px;box-shadow:inset 0 1px 2px rgba(25,60,54,.035);}
+[data-testid="stSegmentedControl"] button {border-radius:11px !important;font-weight:700 !important;color:#667b75 !important;}
+[data-testid="stSegmentedControl"] button[aria-pressed="true"] {background:#fff !important;color:#176e65 !important;box-shadow:0 3px 9px rgba(23,65,57,.09) !important;}
+[data-testid="stExpander"] details {border:1px solid #e2ebe6;border-radius:15px;background:rgba(255,255,255,.82);}
+[data-testid="stMetric"] {background:#fff;border:1px solid #e3ece7;padding:14px 15px;border-radius:17px;box-shadow:0 5px 15px rgba(26,66,62,.035);}
+[data-testid="stMetricLabel"] {color:#738780;font-weight:600;}
+[data-testid="stMetricValue"] {color:#183b3d;font-family:Manrope,sans-serif;}
+[data-testid="stDataFrame"], [data-testid="stTable"] {border:1px solid #e3ece7;border-radius:14px;overflow:hidden;}
+[data-testid="stDateInput"] input,[data-testid="stNumberInput"] input {border-radius:11px !important;}
+.stButton button {border-radius:12px;font-weight:700;border:1px solid #dce9e3;}
+.stButton button[kind="primary"] {background:linear-gradient(110deg,#147f76,#239b85);border:0;}
+hr {border-color:#e3ece7;}
+.app-footer {display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:14px;border-top:1px solid #e2ebe6;color:#96a49e;font-size:10px;letter-spacing:.2px;}
+@media (max-width:650px) {
+  .block-container {padding:1.25rem .85rem 2.5rem;}
+  .app-header {align-items:flex-start;}
+  .brand-mark {width:38px;height:38px;border-radius:13px;}
+  .app-title {font-size:22px;}
+  .app-subtitle {font-size:9px;}
+  .city-pill {padding:8px 10px;font-size:10px;}
+  .hero-card {padding:22px 18px 18px;border-radius:22px;}
+  .pm-number {font-size:61px;}
+  .hero-side {min-width:125px;max-width:145px;padding:11px 12px;font-size:10px;}
+  .hero-side b {font-size:17px;}
+  .metric-card {padding:14px 12px;min-height:105px;}
+  .metric-value {font-size:22px;}
+  .section-title {font-size:21px;}
+  [data-testid="stSegmentedControl"] button {font-size:10px !important;padding-left:4px !important;padding-right:4px !important;}
+}
+@media (max-width:390px) {
+  .hero-row {gap:10px;}
+  .pm-number {font-size:54px;}
+  .pm-unit {font-size:11px;}
+  .hero-side {min-width:112px;max-width:125px;}
 }
 </style>
 """
@@ -393,9 +435,11 @@ days = predict_days(3)
 
 # ------------------------------------------------------------------ app header + simple navigation
 st.markdown(
-    '<div class="app-header"><div><div class="brand">ALMATY AIR</div>'
-    f'<div class="app-title">{L["app_title"]}</div></div>'
-    f'<div class="city-pill">📍 {L["city"]}</div></div>',
+    '<div class="app-header"><div class="brand-lockup"><div class="brand-mark">✦</div><div>'
+    '<div class="brand">AIR QUALITY · CENTRAL ASIA</div>'
+    f'<div class="app-title">{L["app_title"]}</div>'
+    '<div class="app-subtitle">PM2.5 FORECAST · DAILY AIR INSIGHTS</div></div></div>'
+    f'<div class="city-pill"><span class="city-dot"></span>{L["city"]}</div></div>',
     unsafe_allow_html=True,
 )
 NAV = ["tomorrow", "outlook", "map", "history", "settings"]
@@ -412,13 +456,19 @@ if page == "tomorrow":
     i = cat_index(f["pred"])
     if not online:
         st.info(L["offline"])
+    bar_width = min(100.0, max(0.0, f["pred"]))
+    threshold_width = min(100.0, max(0.0, float(S.thr)))
     st.markdown(
         f'<div class="hero-card">'
         f'<div class="eyebrow">{L["forecast_tomorrow"]} · {fmt_day(f["date"], L)}</div>'
         f'<div class="hero-row"><div>'
         f'<div class="pm-number">{f["pred"]:.0f}<span class="pm-unit"> µg/m³</span></div>'
-        f'<div class="level-pill" style="background:{CAT_TINT[i]};color:{CAT_TEXT[i]}">{L["cats"][i]}</div>'
-        f'</div><div class="hero-side">{L["expected_range"]}<br><b>{f["lo"]:.0f}–{f["hi"]:.0f} µg/m³</b></div></div>'
+        f'<div class="level-pill" style="background:{CAT_TINT[i]};color:{CAT_TEXT[i]}">● {L["cats"][i]}</div>'
+        f'</div><div class="hero-side">{L["expected_range"]}<b>{f["lo"]:.0f}–{f["hi"]:.0f} µg/m³</b></div></div>'
+        f'<div class="scale-head"><span>PM2.5</span><span>0–100+ µg/m³</span></div>'
+        f'<div class="scale-track"><div class="scale-fill" style="width:{bar_width}%;background:{CAT_COLOR[i]}"></div>'
+        f'<span class="scale-marker" style="left:{threshold_width}%"></span></div>'
+        f'<div class="scale-foot"><span>0</span><span>{L["threshold_short"]}: {S.thr:.1f}</span><span>100+</span></div>'
         f'<div class="hero-foot">{L["who_line"]}</div>'
         f'</div>',
         unsafe_allow_html=True,
@@ -454,13 +504,16 @@ elif page == "outlook":
         i = cat_index(d["pred"])
         day_name = L["days"][d["date"].weekday()]
         month_name = L["months"][d["date"].month - 1]
+        forecast_width = min(100.0, max(0.0, d["pred"]))
         st.markdown(
             f'<div class="forecast-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px">'
             f'<div><div class="forecast-day">{day_name}</div><div class="forecast-date">{d["date"].day} {month_name}</div>'
-            f'<div class="forecast-meta">{L["cats"][i]} · {L["chance"]} {d["p_alert"]:.0%}</div></div>'
+            f'<div class="forecast-status" style="background:{CAT_TINT[i]};color:{CAT_TEXT[i]}">{L["cats"][i]}</div>'
+            f'<div class="forecast-meta">{L["chance"]} {d["p_alert"]:.0%}</div></div>'
             f'<div><div class="forecast-value">{d["pred"]:.0f} <span class="forecast-unit">µg/m³</span></div>'
             f'<div class="forecast-date" style="text-align:right">{d["lo"]:.0f}–{d["hi"]:.0f} µg/m³</div></div>'
-            f'</div><div class="forecast-meta">{L["temp"]} {d["temp"]:.0f}° · {L["wind"]} {d["wind"]:.1f} {L["wind_unit"]}</div></div>',
+            f'</div><div class="forecast-progress"><div style="width:{forecast_width}%;background:{CAT_COLOR[i]}"></div></div>'
+            f'<div class="forecast-meta">{L["temp"]} {d["temp"]:.0f}° · {L["wind"]} {d["wind"]:.1f} {L["wind_unit"]}</div></div>',
             unsafe_allow_html=True,
         )
     
@@ -583,3 +636,8 @@ else:  # settings
         st.write(L["sources_line"])
         st.caption(L["disclaimer"])
 
+st.markdown(
+    '<div class="app-footer"><span>ALMATY AIR · PM2.5 INSIGHTS</span>'
+    '<span>DATA + MACHINE LEARNING</span></div>',
+    unsafe_allow_html=True,
+)
