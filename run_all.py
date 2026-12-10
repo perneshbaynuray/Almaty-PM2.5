@@ -31,3 +31,7 @@ for name in NOTEBOOKS:
                    resources={"metadata": {"path": str(dst.parent)}}).execute()
     nbformat.write(nb, dst)
 print("all notebooks executed successfully")
+
+# refit the final model on all days for the small app (app/model.joblib)
+subprocess.run([sys.executable, str(ROOT / "src" / "train_app_model.py")], check=True)
+print("app model saved — start the app with: python -m streamlit run app/app.py")

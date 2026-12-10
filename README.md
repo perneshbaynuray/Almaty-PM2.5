@@ -27,8 +27,13 @@ station ids were found by probing the archive (location ids 8000–10500, filter
 ```
 ├── run_all.py                  # reproduce everything (optionally downloads raw data first)
 ├── requirements.txt
+├── app/
+│   ├── app.py                  # small Streamlit app "Almaty Air Alert"
+│   └── model.joblib            # final model refitted on all days
 ├── src/
 │   ├── download_data.py        # step 0: raw downloads -> data/raw (no cleaning)
+│   ├── forecast_features.py    # next-day model features (shared by notebook logic, training and app)
+│   ├── train_app_model.py      # refits the final model for the app
 │   ├── style.py                # shared constants, thresholds, chart style
 │   ├── py_to_ipynb.py          # builds notebooks from notebooks/_src/*.py
 │   ├── build_report.py         # report/report.docx from outputs
@@ -55,6 +60,30 @@ python src/build_report.py       # optional: rebuild report.docx
 python src/build_slides.py       # optional: rebuild slides
 ```
 Tested with Python 3.14, pandas 3.0, scikit-learn 1.9, statsmodels 0.15.
+
+**VS Code:** open the `almaty-pm25-data-story` folder (File → Open Folder), then *Run and Debug* (Ctrl+Shift+D)
+→ pick a configuration from `.vscode/launch.json` → F5:
+`1. Almaty Air Alert app (Streamlit)` · `2. Run whole project` · `3. Download raw data, then run whole project` ·
+`4. Rebuild report` · `5. Rebuild slides`. Opening `app/app.py` and pressing ▶ *Run Python File* also works — the app
+relaunches itself through Streamlit. Select your own Python interpreter (Ctrl+Shift+P → *Python: Select Interpreter*)
+if `.vscode/settings.json` points to a path that does not exist on your computer.
+
+**Small app (Almaty Air Alert):**
+```bash
+python -m streamlit run app/app.py     # opens http://localhost:8501
+```
+Mobile-style design (cream background, rounded cards, bottom navigation, a cloud mascot whose mood and colour follow
+the AQI category); best viewed in a phone-width window.
+* **Tomorrow** — fetches tomorrow's weather and CAMS forecast from Open-Meteo (no key) and predicts tomorrow's daily
+  PM2.5 with the gradient-boosting model: AQI category, 80 % range and chance of an alert day (both from the model's
+  real walk-forward errors), plus advice in Kazakh / Russian / English.
+* **3 days** — recursive outlook for days 2–3 (less certain, wider ranges).
+* **Map** — the four capitals from the project's cleaned data (heating-season mean, all-days mean, % alert days).
+* **History** — the honest walk-forward forecasts for any day Oct 2024 – Nov 2025 vs observed and CAMS.
+* **Settings** — language, alert threshold (recomputes recall/precision), recent PM2.5 and weather inputs.
+
+The app model (`app/model.joblib`) is refitted on all days by `src/train_app_model.py` (run automatically by
+`run_all.py`); features are built by `src/forecast_features.py`, identical to notebook 03.
 
 **Dashboard:** open `dashboard/Almaty_PM25_dashboard.pbix` in Power BI Desktop. If the project folder moved,
 Home → Transform data → query **DataFolder** → set it to the new `dashboard/data/` path → Close & Apply

@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\Арнур\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "python.terminal.activateEnvironment": false,
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "jupyter.notebookFileRoot": "${fileDirname}",
+  "files.exclude": { "**/__pycache__": true }
+}

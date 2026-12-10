@@ -230,12 +230,24 @@ para("Over all 396 test days the final model has MAE 8.0 µg/m³ (R² 0.72), 18 
      "the gain comes from local data and the right inputs.")
 
 # ------------------------------------------------------------------ 6
-doc.add_heading("6. Dashboard (Power BI, 3 linked views)", level=1)
+doc.add_heading("6. Dashboard (Power BI, 3 linked views) and small app", level=1)
 para("(1) Overview — city / season / heating-year slicers, KPI cards (average, × WHO, % days above WHO, % alert days, "
      "worst day), daily trend by city, AQI-category share, monthly profile. (2) Almaty: when & why — month × hour "
      "heat-map, temperature–PM2.5 scatter by season, key findings. (3) Forecast & alerts — model KPIs, forecast vs "
      "observed vs CAMS, alert outcomes, baseline comparison, recommendations. File: dashboard/Almaty_PM25_dashboard.pbix.")
 figures([("dashboard_page1.png", "Fig. 6 – Dashboard, overview page")], 15)
+
+doc.add_heading("Small app: Almaty Air Alert (Streamlit)", level=2)
+para("To put the model in residents’ hands we built a small mobile-style web app (app/app.py, run: python -m "
+     "streamlit run app/app.py) with five pages in a bottom bar. Tomorrow fetches tomorrow’s weather and CAMS "
+     "forecast from Open-Meteo and predicts tomorrow’s daily PM2.5 with the same features as notebook 03 "
+     "(src/forecast_features.py; model refitted on all 768 days); a cloud mascot changes mood and colour with the AQI "
+     "category, and the 80 % range and chance of an alert day are taken from the model’s real errors on the 396 "
+     "walk-forward test days. 3 days adds a recursive outlook with wider ranges; Map shows the four capitals from our "
+     "cleaned data; History replays unseen test days; Settings holds the language (Kazakh, Russian, English), the "
+     "alert threshold and the inputs. Example run on 7 Dec 2026: 67 µg/m³ for 8 Dec (89 % chance of an alert day) vs "
+     "30 µg/m³ from CAMS. Limitation: pre-filled PM2.5 inputs are CAMS estimates, not measurements.")
+figures([("app_triptych.png", "Fig. 7 – App pages: tomorrow, 3-day outlook, map of the four capitals")], 15.5)
 
 # ------------------------------------------------------------------ 7
 doc.add_heading("7. Recommendations for the Department", level=1)

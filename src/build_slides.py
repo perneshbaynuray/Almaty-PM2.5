@@ -272,6 +272,22 @@ picture(s, "dashboard_page1.png", 0.6, 1.7, w=6.1)
 picture(s, "dashboard_page3.png", 6.9, 1.7, w=6.1)
 text(s, 0.6, 5.3, 12.2, 1.5, ["1 Overview — slicers, KPI cards, trend, AQI share, monthly profile   ·   2 Almaty: when & why — heat-map, scatter, findings   ·   3 Forecast & alerts — model KPIs, forecast vs observed, outcomes, baselines"], size=14, bullet=False)
 
+# 13b --------------------------------------------------------------- small app
+s = new_slide("Small app: Almaty Air Alert — the model in residents’ hands", "Small app",
+              "Speaker 3. Live demo: python -m streamlit run app/app.py (open on a phone-width window). Tomorrow: live "
+              "weather + CAMS from Open-Meteo, the cloud mascot changes mood and colour with the AQI category, 80 % range and "
+              "chance of an alert day come from the real walk-forward errors, advice in Kazakh / Russian / English. "
+              "3 days: recursive outlook, wider ranges. Map: the four capitals from our cleaned data. History: replay of "
+              "unseen test days; the threshold in Settings recomputes recall and precision.")
+picture(s, "app_triptych.png", 0.5, 1.65, w=9.5)
+text(s, 10.25, 1.8, 2.9, 5.0, [("Tomorrow: ", "PM2.5, AQI mood mascot, 80 % range, chance of alert, advice"),
+                               ("3 days: ", "recursive outlook, wider ranges"),
+                               ("Map: ", "4 capitals from our cleaned data"),
+                               ("History / Settings: ", "replay unseen days; language, threshold, inputs"),
+                               ("Languages: ", "Kazakh · Russian · English")], size=13)
+footer(s, "Streamlit · live Open-Meteo weather + CAMS · same features as notebook 03 · model refitted on all 768 days · "
+          "example run on 7 Dec 2026: 67 µg/m³ for 8 Dec vs 30 from CAMS")
+
 # 14 ---------------------------------------------------------------- recommendations
 s = new_slide("Recommendations for the Department of Ecology", "Story",
               "Speaker 3. End with action. Each recommendation maps to one finding.")
@@ -294,7 +310,8 @@ text(s, 7.0, 1.8, 5.8, 5, [("Next: ", "use archived 1-day weather forecasts to t
 s = new_slide("Thank you — questions?", "Q&A",
               "All: who explains what — Speaker 1 data & wrangling, Speaker 2 analysis & dashboard, Speaker 3 model & recommendations.")
 text(s, 0.6, 2.0, 12, 3, ["Reproduce: python run_all.py --download  (≈ 6 min)",
-                          "Repository: notebooks/, src/, data/, dashboard/, report/, slides/",
+                          "Repository: notebooks/, src/, app/, data/, dashboard/, report/, slides/",
+                          "App: python -m streamlit run app/app.py",
                           "Sources: OpenAQ / U.S. State Dept · Open-Meteo (ERA5, CAMS) — CC BY 4.0"], size=18)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
